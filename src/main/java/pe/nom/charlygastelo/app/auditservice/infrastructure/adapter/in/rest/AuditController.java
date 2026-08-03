@@ -1,5 +1,6 @@
 package pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,7 @@ import pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest.resp
 
 @RestController
 @RequestMapping("/audits")
+@SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
 public class AuditController {
 
