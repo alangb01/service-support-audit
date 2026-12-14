@@ -1,7 +1,9 @@
 package pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest.mapper;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import org.springframework.stereotype.Component;
-
 import pe.nom.charlygastelo.app.auditservice.domain.model.Audit;
 import pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest.response.AuditResponse;
 
@@ -14,10 +16,16 @@ public class AuditRestMapper {
                 audit.eventId(),
                 audit.eventType(),
                 audit.source(),
-                audit.aggregateId(),
-                audit.payload(),
-                audit.occurredAt(),
-                audit.createdAt()
+                audit.correlationId(),
+                audit.data(),
+                toLocalDateTime(audit.occurredAt()),
+                toLocalDateTime(audit.createdAt())
         );
+    }
+
+    private LocalDateTime toLocalDateTime(Instant value) {
+        return value == null
+                ? null
+                : value.atZone(ZoneId.systemDefault()).toLocalDateTime();
     }
 }

@@ -1,6 +1,3 @@
 spring:
   application:
     name: service-support-audit
-#
-#  config:
-#    import: "configserver:http://localhost:8888"

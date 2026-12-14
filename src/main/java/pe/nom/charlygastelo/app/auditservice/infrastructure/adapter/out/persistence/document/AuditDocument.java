@@ -1,5 +1,6 @@
 package pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.out.persistence.document;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
@@ -25,6 +26,6 @@ public class AuditDocument {
     private String source;
     private String aggregateId;
     private String payload;
-    private LocalDateTime occurredAt;
-    private LocalDateTime createdAt;
+    private Instant occurredAt;
+    private Instant createdAt;
 }

@@ -14,8 +14,8 @@ public class AuditPersistenceMapper {
                 .eventId(audit.eventId())
                 .eventType(audit.eventType())
                 .source(audit.source())
-                .aggregateId(audit.aggregateId())
-                .payload(audit.payload())
+                .aggregateId(audit.correlationId())
+                .payload(audit.data())
                 .occurredAt(audit.occurredAt())
                 .createdAt(audit.createdAt())
                 .build();

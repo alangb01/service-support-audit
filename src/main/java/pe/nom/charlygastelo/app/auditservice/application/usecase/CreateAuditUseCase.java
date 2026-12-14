@@ -1,10 +1,12 @@
 package pe.nom.charlygastelo.app.auditservice.application.usecase;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import io.reactivex.rxjava3.core.Single;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import pe.nom.charlygastelo.app.auditservice.application.command.AuditCreateCommand;
 import pe.nom.charlygastelo.app.auditservice.domain.model.Audit;
 import pe.nom.charlygastelo.app.auditservice.domain.port.AuditRepositoryPort;
 
@@ -14,22 +16,13 @@ public class CreateAuditUseCase {
 
     private final AuditRepositoryPort repository;
 
-    public Single<Audit> execute(Audit audit) {
+    public Single<Audit> execute(AuditCreateCommand cmd) {
         log.info("Creating audit record. eventType={}, source={}, aggregateId={}",
-                audit.eventType(),
-                audit.source(),
-                audit.aggregateId());
+                cmd.eventType(),
+                cmd.source(),
+                cmd.correlationId());
 
-        Audit newAudit = new Audit(
-                audit.id(),
-                audit.eventId(),
-                audit.eventType(),
-                audit.source(),
-                audit.aggregateId(),
-                audit.payload(),
-                audit.occurredAt(),
-                LocalDateTime.now()
-        );
+        Audit newAudit = toDomain(cmd);
 
         return repository.save(newAudit)
                 .doOnSuccess(saved ->
@@ -38,8 +31,22 @@ public class CreateAuditUseCase {
                                 saved.eventType()))
                 .doOnError(error ->
                         log.error("Error saving audit record. eventType={}, reason={}",
-                                audit.eventType(),
+                                cmd.eventType(),
                                 error.getMessage(),
                                 error));
+    }
+
+    private Audit toDomain(AuditCreateCommand cmd) {
+        return new Audit(
+                null,
+                cmd.eventId(),
+                cmd.eventType(),
+                cmd.source(),
+                cmd.correlationId(),
+
+                cmd.data(),
+                Instant.parse(cmd.occurredAt()),
+                null
+        );
     }
 }

@@ -1,5 +1,6 @@
 package pe.nom.charlygastelo.app.auditservice.domain.model;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 public record Audit(
@@ -7,9 +8,9 @@ public record Audit(
         String eventId,
         String eventType,
         String source,
-        String aggregateId,
-        String payload,
-        LocalDateTime occurredAt,
-        LocalDateTime createdAt
+        String correlationId,
+        String data,
+        Instant occurredAt,
+        Instant createdAt
 ) {
 }

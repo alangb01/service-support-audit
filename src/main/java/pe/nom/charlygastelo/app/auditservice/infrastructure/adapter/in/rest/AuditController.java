@@ -15,7 +15,7 @@ import pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest.mapp
 import pe.nom.charlygastelo.app.auditservice.infrastructure.adapter.in.rest.response.AuditResponse;
 
 @RestController
-@RequestMapping("/audits")
+@RequestMapping("/api/audits")
 @SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
 public class AuditController {
